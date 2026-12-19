@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f5132" />
+  <title>TTM 10-Taste &amp; 12-Somutthan Formula Analyzer</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --primary-soft: #e8f5ee;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --cool: #0284c7;
+      --cool-soft: #e0f2fe;
+      --sukhuma: #0d9488;
+      --sukhuma-soft: #ccfbf1;
+      --hot: #dc2626;
+      --hot-soft: #fee2e2;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #0b3d26 0%, #146c43 100%);
+      color: #fff;
+      padding: 18px 20px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.88;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: #fff;
+      color: var(--primary);
+    }
+    main {
+      max-width: 1200px;
+      margin: 18px auto 40px;
+      padding: 0 16px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .layout-2col {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout-2col { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: #0b3d26; }
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #b7e4c7;
+    }
+    .btn-danger {
+      background: #fff;
+      color: var(--hot);
+      border-color: #fecaca;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    .redflag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip input { margin: 0; }
+    .chip.checked {
+      background: var(--hot-soft);
+      border-color: #fca5a5;
+      color: #991b1b;
+      font-weight: 600;
+    }
+
+    .ingredient-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #fcfdfd;
+    }
+    .ingredient-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ingredient-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-cool { background: var(--cool-soft); color: var(--cool); }
+    .badge-sukhuma { background: var(--sukhuma-soft); color: var(--sukhuma); }
+    .badge-hot { background: var(--hot-soft); color: var(--hot); }
+    .badge-gray { background: #e2e8f0; color: #334155; }
+
+    .yakya-row {
+      display: grid;
+      grid-template-columns: 1fr 90px auto;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    /* Dashboard Metrics */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); }
+    .kpi-val { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+
+    .thermal-bar-wrap {
+      margin: 12px 0 6px;
+      position: relative;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 28%, #14b8a6 45%, #f59e0b 68%, #dc2626 100%);
+    }
+    .thermal-marker {
+      position: absolute;
+      top: -5px;
+      width: 12px;
+      height: 26px;
+      background: #0f172a;
+      border: 2px solid #fff;
+      border-radius: 6px;
+      transform: translateX(-50%);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      transition: left 0.25s ease;
+    }
+    .thermal-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* 12-Grid Matrix */
+    .grid-12-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+      font-size: 0.82rem;
+    }
+    .grid-12-table th {
+      text-align: center;
+      padding: 6px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .grid-cell {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      transition: 0.2s;
+      vertical-align: middle;
+    }
+    .grid-cell .g-name { font-weight: 700; font-size: 0.85rem; display: block; }
+    .grid-cell .g-pct { font-size: 0.95rem; font-weight: 700; margin-top: 2px; display: block; }
+    .grid-cell .g-wt { font-size: 0.72rem; color: var(--muted); }
+
+    /* Taste Bars */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 56px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.86rem;
+    }
+    .bar-track {
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      border-left: 4px solid;
+    }
+    .alert-high { background: var(--hot-soft); border-color: var(--hot); color: #7f1d1d; }
+    .alert-medium { background: var(--warn-soft); border-color: var(--warn); color: #78350f; }
+    .alert-low { background: var(--cool-soft); border-color: var(--cool); color: #0c4a6e; }
+    .rec-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .add-bar {
+      display: grid;
+      grid-template-columns: 1fr 90px auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .small-muted { font-size: 0.8rem; color: var(--muted); }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; }
+      .layout-2col { grid-template-columns: 1fr; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>ระบบวิเคราะห์ตำรับยาไทย : รสยา ๑๐ &amp; ๑๒ กองพิกัดสมุฏฐาน</h1>
+        <p>การวิเคราะห์ ๒ มิติ (สรรพคุณ + สมดุลสมุฏฐาน ๗ มิติ) และจำลองการยักยา</p>
+      </div>
+      <div class="nav-tabs no-print">
+        <button class="tab-btn active" data-tab="analyzer">วิเคราะห์ตำรับ / ยักยา</button>
+        <button class="tab-btn" data-tab="tastes">ฐานข้อมูลรสยา ๑๐</button>
+        <button class="tab-btn" data-tab="grids">ผัง ๑๒ กองพิกัด</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: FORMULA ANALYZER -->
+    <section id="tab-analyzer" class="tab-panel active">
+      <div class="layout-2col">
+        <!-- LEFT: INPUTS -->
+        <div>
+          <div class="card no-print">
+            <h2>
+              <span>๑. เลือกตำรับต้นแบบ (บัญชียาหลักฯ) หรือสร้างใหม่</span>
+              <button class="btn btn-danger" id="btn-clear">ล้างตำรับ</button>
+            </h2>
+            <div class="preset-row" id="preset-buttons"></div>
+            <div class="form-grid">
+              <div>
+                <label>ชื่อตำรับยา</label>
+                <input type="text" id="formula-name" value="ยาประสะจันทน์แดง (ตัวอย่าง)" />
+              </div>
+              <div>
+                <label>ตัวเลือกการคำนวณ</label>
+                <select id="calc-potency">
+                  <option value="true" selected>ถ่วงน้ำหนักตามส่วนพืช (ราก &gt; แก่น &gt; ใบ)</option>
+                  <option value="false">ใช้น้ำหนักกรัมตรง (ไม่ถ่วงส่วนพืช)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2><span>๒. บริบทผู้ป่วย (ธาตุเจ้าเรือน ๗ มิติ &amp; Red Flags)</span></h2>
+            <div class="form-grid">
+              <div>
+                <label>ช่วงวัย (อายุสมุฏฐาน)</label>
+                <select id="pt-age">
+                  <option value="childhood">ปฐมวัย (แรกเกิด–๑๖ ปี : เสมหะ)</option>
+                  <option value="adulthood" selected>มัชฌิมวัย (๑๖–๓๒ ปี : ปิตตะ)</option>
+                  <option value="elderly">ปัจฉิมวัย (๓๒ ปีขึ้นไป : วาตะ)</option>
+                </select>
+              </div>
+              <div>
+                <label>ฤดูกาล (อุตุสมุฏฐาน)</label>
+                <select id="pt-season">
+                  <option value="summer" selected>คิมหันตฤดู (ฤดูร้อน : ปิตตะ)</option>
+                  <option value="rainy">วสันตฤดู (ฤดูฝน : วาตะ)</option>
+                  <option value="winter">เหมันตฤดู (ฤดูหนาว : เสมหะ)</option>
+                </select>
+              </div>
+              <div>
+                <label>สีผิว / โลหิตฉวี</label>
+                <select id="pt-skin">
+                  <option value="ผิวขาว">ผิวขาว (โลหิตรสหวาน)</option>
+                  <option value="ผิวขาวเหลือง" selected>ผิวขาวเหลือง (โลหิตรสเปรี้ยว)</option>
+                  <option value="ผิวดำแดง">ผิวดำแดง (โลหิตรสเค็ม)</option>
+                  <option value="ผิวดำ">ผิวดำ (โลหิตรสเค็มจัด/แกนเย็น)</option>
+                </select>
+              </div>
+              <div>
+                <label>ภาวะของกองสมุฏฐาน</label>
+                <select id="pt-state">
+                  <option value="excess" selected>กำเริบ (ร้อน/มากเกิน)</option>
+                  <option value="deficient">หย่อน (เย็น/น้อยเกิน)</option>
+                </select>
+              </div>
+              <div>
+                <label>ไฟย่อยอาหาร (ปริณามัคคี)</label>
+                <select id="pt-fire">
+                  <option value="สมธาตุ" selected>สมธาตุ (ปกติ)</option>
+                  <option value="วิสมธาตุ">วิสมธาตุ (ลมจุกเสียด)</option>
+                  <option value="ติกขธาตุ">ติกขธาตุ (ลมพิษ/ตีขึ้นบน)</option>
+                  <option value="มันทธาตุ">มันทธาตุ (ท้องเสีย/ลมป่วง)</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top: 10px;">
+              <label>ภาวะแสลง / โรคประจำตัว (คลิกเลือกเพื่อตรวจ Red Flags)</label>
+              <div class="redflag-chips" id="redflag-chips"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>
+              <span>๓. รายการสมุนไพร &amp; ปรับน้ำหนักยักยา</span>
+              <span class="small-muted" id="ing-count-badge">0 ชนิด</span>
+            </h2>
+            <div class="add-bar no-print">
+              <select id="herb-select"></select>
+              <input type="number" id="herb-weight" value="10" min="1" step="1" placeholder="กรัม" />
+              <button class="btn btn-primary" id="btn-add-herb">+ เพิ่มตัวยา</button>
+            </div>
+            <div id="ingredients-list"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: REALTIME ANALYSIS DASHBOARD -->
+        <div>
+          <div class="card">
+            <h2>
+              <span>ผลวิเคราะห์สเปกตรัมฤทธิ์อุตุ &amp; ทิศทางลม</span>
+              <div class="no-print" style="display:flex; gap:6px;">
+                <button class="btn btn-soft" id="btn-export-json">Export JSON</button>
+                <button class="btn" onclick="window.print()">พิมพ์รายงาน</button>
+              </div>
+            </h2>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label">น้ำหนักรวม (กรัม)</div>
+                <div class="kpi-val" id="kpi-weight">-</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">ดัชนีฤทธิ์อุตุ (-2 ถึง +3)</div>
+                <div class="kpi-val" id="kpi-thermal">-</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">รสประธานของตำรับ</div>
+                <div class="kpi-val" id="kpi-taste" style="font-size:1.05rem;">-</div>
+              </div>
+            </div>
+            <div class="thermal-bar-wrap">
+              <div class="thermal-marker" id="thermal-marker" style="left:50%;"></div>
+            </div>
+            <div class="thermal-labels">
+              <span>เย็นจัด (-2)</span>
+              <span>สุขุม (0)</span>
+              <span>ร้อน (+1.5)</span>
+              <span>ไฟกรด (+3)</span>
+            </div>
+            <p id="wind-direction-text" style="margin:10px 0 0; font-size:0.9rem; font-weight:600; color:var(--primary);"></p>
+            <div style="display:flex; gap:10px; margin-top:10px; font-size:0.84rem;">
+              <span class="badge badge-cool" id="phase-chati">ชาติ: -%</span>
+              <span class="badge badge-hot" id="phase-chalana">จลนะ: -%</span>
+              <span class="badge badge-sukhuma" id="phase-phinna">ภินนะ: -%</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2><span>แผนที่ความครอบคลุม ๑๒ กองพิกัดสมุฏฐาน (Heatmap)</span></h2>
+            <table class="grid-12-table">
+              <thead>
+                <tr>
+                  <th>กองธาตุ</th>
+                  <th>ต้นธาตุ (ชาติ)</th>
+                  <th>กลางธาตุ (จลนะ)</th>
+                  <th>ปลายธาตุ (ภินนะ)</th>
+                </tr>
+              </thead>
+              <tbody id="grid-12-body"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h2><span>สัดส่วนรสยา ๑๐ ในตำรับ</span></h2>
+            <div id="taste-bars"></div>
+          </div>
+
+          <div class="card">
+            <h2><span>การประเมินความปลอดภัย (Red Flags) &amp; ข้อเสนอแนะการยักยา</span></h2>
+            <div id="alerts-container"></div>
+            <div id="recs-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 10-TASTE REFERENCE -->
+    <section id="tab-tastes" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>ฐานข้อมูลกลไกการออกฤทธิ์ของรสยา ๑๐</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-soft filter-taste" data-filter="all">ทั้งหมด (๑๐)</button>
+            <button class="btn filter-taste" data-filter="cool">ฤทธิ์เย็น (๔)</button>
+            <button class="btn filter-taste" data-filter="sukhuma">ฤทธิ์สุขุม (๑)</button>
+            <button class="btn filter-taste" data-filter="hot">ฤทธิ์ร้อน (๕)</button>
+          </div>
+        </h2>
+        <div class="ref-grid" id="taste-ref-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 12-GRID REFERENCE -->
+    <section id="tab-grids" class="tab-panel">
+      <div class="card">
+        <h2><span>ผังแม่บท ๑๒ กองพิกัดสมุฏฐานธาตุ ๔</span></h2>
+        <div class="ref-grid" id="grid-ref-cards"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="db.js"></script>
+  <script src="analyzer.js"></script>
+  <script>
+    (function () {
+      const DB = window.TTM_DB;
+      const analyzer = new window.TTMFormulaAnalyzer(DB);
+
+      const COMMON_RED_FLAGS = [
+        "โรคหัวใจพิการ", "ตั้งครรภ์", "ไข้ตัวร้อน", "ท้องผูก",
+        "ท้องเสีย", "โรคเบาหวาน", "แผลกระเพาะอาหาร", "โรคลมจุกเสียด", "โรคไอ"
+      ];
+
+      const PRESETS = [
+        {
+          name: "ยาประสะจันทน์แดง",
+          items: [
+            { id: "chan_daeng", weight: 32 },
+            { id: "keson_bualuang", weight: 4 },
+            { id: "dok_bunnak", weight: 4 },
+            { id: "dok_saraphi", weight: 4 },
+            { id: "dok_mali", weight: 4 },
+            { id: "kot_huabua", weight: 4 },
+            { id: "fang_sen", weight: 4 }
+          ]
+        },
+        {
+          name: "ยาเขียวหอม",
+          items: [
+            { id: "maha_sadam", weight: 4 },
+            { id: "phit_nat", weight: 4 },
+            { id: "wan_klipraet", weight: 4 },
+            { id: "chan_khao", weight: 4 },
+            { id: "chan_daeng", weight: 4 },
+            { id: "dok_saraphi", weight: 4 },
+            { id: "dok_mali", weight: 4 },
+            { id: "keson_bualuang", weight: 4 },
+            { id: "pro_hom", weight: 4 }
+          ]
+        },
+        {
+          name: "ยาจันทน์ลีลา",
+          items: [
+            { id: "chan_daeng", weight: 4 },
+            { id: "chan_khao", weight: 4 },
+            { id: "kradom", weight: 4 },
+            { id: "kot_so", weight: 4 },
+            { id: "kot_khamao", weight: 4 },
+            { id: "boraphet", weight: 4 },
+            { id: "rak_plalai_phueak", weight: 4 },
+            { id: "phimsen", weight: 1 }
+          ]
+        },
+        {
+          name: "ยาห้าราก (เบญจโลกวิเชียร)",
+          items: [
+            { id: "rak_yanang", weight: 10 },
+            { id: "rak_khontha", weight: 10 },
+            { id: "rak_chingchi", weight: 10 },
+            { id: "rak_maduea", weight: 10 },
+            { id: "rak_thaoyaimom", weight: 10 }
+          ]
+        }
+      ];
+
+      const herbMap = {};
+      DB.herb_library.forEach(h => { herbMap[h.id] = h; });
+
+      let currentIngredients = [];
+      let lastResult = null;
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      // Populate Presets
+      const presetWrap = document.getElementById("preset-buttons");
+      PRESETS.forEach(p => {
+        const b = document.createElement("button");
+        b.className = "btn btn-soft";
+        b.textContent = p.name;
+        b.onclick = () => loadPreset(p);
+        presetWrap.appendChild(b);
+      });
+
+      // Populate Herb Select
+      const herbSel = document.getElementById("herb-select");
+      DB.herb_library.forEach(h => {
+        const t = analyzer.tasteMap[h.primary_taste_id];
+        const opt = document.createElement("option");
+        opt.value = h.id;
+        opt.textContent = `${h.name_th} [${t ? t.name_th : h.primary_taste_id} • ${h.plant_part}]`;
+        herbSel.appendChild(opt);
+      });
+
+      // Populate Red Flags
+      const rfWrap = document.getElementById("redflag-chips");
+      COMMON_RED_FLAGS.forEach(rf => {
+        const lbl = document.createElement("label");
+        lbl.className = "chip";
+        lbl.innerHTML = `<input type="checkbox" value="${rf}"> <span>${rf}</span>`;
+        const cb = lbl.querySelector("input");
+        cb.addEventListener("change", () => {
+          lbl.classList.toggle("checked", cb.checked);
+          runAnalysis();
+        });
+        rfWrap.appendChild(lbl);
+      });
+
+      function loadPreset(preset) {
+        document.getElementById("formula-name").value = preset.name;
+        currentIngredients = preset.items.map(it => {
+          const h = herbMap[it.id];
+          return {
+            herb_name: h.name_th,
+            plant_part: h.plant_part,
+            weight_grams: it.weight,
+            primary_taste_id: h.primary_taste_id,
+            secondary_taste_ids: [...h.secondary_taste_ids],
+            target_grid_ids: [...h.target_grid_ids],
+            note: h.note
+          };
+        });
+        renderIngredients();
+        runAnalysis();
+      }
+
+      document.getElementById("btn-add-herb").onclick = () => {
+        const h = herbMap[herbSel.value];
+        const w = Number(document.getElementById("herb-weight").value) || 10;
+        if (!h) return;
+        currentIngredients.push({
+          herb_name: h.name_th,
+          plant_part: h.plant_part,
+          weight_grams: w,
+          primary_taste_id: h.primary_taste_id,
+          secondary_taste_ids: [...h.secondary_taste_ids],
+          target_grid_ids: [...h.target_grid_ids],
+          note: h.note
+        });
+        renderIngredients();
+        runAnalysis();
+      };
+
+      document.getElementById("btn-clear").onclick = () => {
+        currentIngredients = [];
+        document.getElementById("formula-name").value = "ตำรับยาใหม่";
+        renderIngredients();
+        runAnalysis();
+      };
+
+      ["formula-name", "calc-potency", "pt-age", "pt-season", "pt-skin", "pt-state", "pt-fire"].forEach(id => {
+        document.getElementById(id).addEventListener("change", runAnalysis);
+      });
+
+      function renderIngredients() {
+        const list = document.getElementById("ingredients-list");
+        document.getElementById("ing-count-badge").textContent = `${currentIngredients.length} ชนิด`;
+        if (currentIngredients.length === 0) {
+          list.innerHTML = `<p class="small-muted" style="text-align:center; padding:16px;">ยังไม่มีตัวยาในตำรับ กรุณาเลือกตำรับต้นแบบหรือเพิ่มสมุนไพรด้านบน</p>`;
+          return;
+        }
+        list.innerHTML = "";
+        currentIngredients.forEach((item, idx) => {
+          const tObj = analyzer.tasteMap[item.primary_taste_id];
+          const badgeClass = tObj.thermal_property === "cool" ? "badge-cool" : (tObj.thermal_property === "hot" ? "badge-hot" : "badge-sukhuma");
+          const div = document.createElement("div");
+          div.className = "ingredient-item";
+          div.innerHTML = `
+            <div class="ingredient-top">
+              <div>
+                <span class="ingredient-name">${item.herb_name}</span>
+                <span class="badge ${badgeClass}">${tObj.name_th}</span>
+                <span class="badge badge-gray">${item.plant_part}</span>
+              </div>
+              <button class="btn btn-danger" data-idx="${idx}">ลบ</button>
+            </div>
+            <div class="small-muted" style="margin-top:3px;">${item.note || ""}</div>
+            <div class="yakya-row">
+              <input type="range" min="1" max="100" value="${Math.min(100, item.weight_grams)}" data-idx="${idx}" class="w-slider" />
+              <input type="number" min="0" step="1" value="${item.weight_grams}" data-idx="${idx}" class="w-num" />
+              <span class="small-muted">กรัม</span>
+            </div>
+          `;
+          div.querySelector(".btn-danger").onclick = () => {
+            currentIngredients.splice(idx, 1);
+            renderIngredients();
+            runAnalysis();
+          };
+          const slider = div.querySelector(".w-slider");
+          const num = div.querySelector(".w-num");
+          slider.oninput = () => {
+            item.weight_grams = Number(slider.value);
+            num.value = slider.value;
+            runAnalysis();
+          };
+          num.oninput = () => {
+            item.weight_grams = Math.max(0, Number(num.value));
+            slider.value = Math.min(100, item.weight_grams);
+            runAnalysis();
+          };
+          list.appendChild(div);
+        });
+      }
+
+      function runAnalysis() {
+        const checkedRfs = Array.from(document.querySelectorAll("#redflag-chips input:checked")).map(i => i.value);
+        const input = {
+          formula_name: document.getElementById("formula-name").value,
+          patient_context: {
+            age_group: document.getElementById("pt-age").value,
+            season: document.getElementById("pt-season").value,
+            skin_blood_type: document.getElementById("pt-skin").value,
+            condition_state: document.getElementById("pt-state").value,
+            digestive_fire: document.getElementById("pt-fire").value,
+            existing_red_flags: checkedRfs
+          },
+          ingredients: currentIngredients,
+          options: {
+            usePotencyWeight: document.getElementById("calc-potency").value === "true",
+            includeSecondaryTaste: true
+          }
+        };
+
+        const res = analyzer.analyze(input);
+        lastResult = res;
+
+        if (res.error) {
+          document.getElementById("kpi-weight").textContent = "0";
+          document.getElementById("kpi-thermal").textContent = "-";
+          document.getElementById("kpi-taste").textContent = "-";
+          document.getElementById("wind-direction-text").textContent = res.error;
+          document.getElementById("grid-12-body").innerHTML = "";
+          document.getElementById("taste-bars").innerHTML = "";
+          document.getElementById("alerts-container").innerHTML = "";
+          document.getElementById("recs-container").innerHTML = "";
+          return;
+        }
+
+        const s = res.summary;
+        document.getElementById("kpi-weight").textContent = `${s.total_weight_grams}`;
+        const tColor = s.thermal_code === "cool" ? "var(--cool)" : (s.thermal_code === "hot" ? "var(--hot)" : "var(--sukhuma)");
+        document.getElementById("kpi-thermal").innerHTML = `<span style="color:${tColor}">${s.weighted_thermal_index > 0 ? "+" : ""}${s.weighted_thermal_index} (${s.thermal_category})</span>`;
+        document.getElementById("kpi-taste").textContent = `${s.dominant_taste.name_th} (${s.dominant_taste.percentage}%)`;
+
+        // Marker position: range -2 to +3 => 0% to 100%
+        const pctPos = Math.max(0, Math.min(100, ((s.weighted_thermal_index + 2) / 5) * 100));
+        document.getElementById("thermal-marker").style.left = pctPos + "%";
+        document.getElementById("wind-direction-text").textContent = "ทิศทางลม: " + s.wind_direction_th;
+
+        document.getElementById("phase-chati").textContent = `ชาติ (สร้าง): ${s.phase_percentages.chati}%`;
+        document.getElementById("phase-chalana").textContent = `จลนะ (ไหลเวียน): ${s.phase_percentages.chalana}%`;
+        document.getElementById("phase-phinna").textContent = `ภินนะ (ขับมูล): ${s.phase_percentages.phinna}%`;
+
+        // Render 12-Grid Heatmap
+        const rows = [
+          { key: "pitta", label: "ปิตตะ (ไฟ)" },
+          { key: "vata", label: "วาตะ (ลม)" },
+          { key: "semha", label: "เสมหะ (น้ำ)" },
+          { key: "pathawi", label: "ปถวี (ดิน)" }
+        ];
+        const phases = ["chati", "chalana", "phinna"];
+        const gMap = {};
+        res.grid_12_heatmap.forEach(g => { gMap[g.id] = g; });
+
+        const tbody = document.getElementById("grid-12-body");
+        tbody.innerHTML = "";
+        rows.forEach(r => {
+          const tr = document.createElement("tr");
+          let html = `<th>${r.label}</th>`;
+          phases.forEach(p => {
+            const cell = gMap[`${r.key}_${p}`];
+            const alpha = Math.min(0.85, (cell.percentage / 45) * 0.75);
+            const bg = cell.percentage > 0 ? `rgba(25, 135, 84, ${Math.max(0.08, alpha)})` : "#f8fafc";
+            const txtColor = alpha > 0.45 ? "#fff" : "#1e293b";
+            html += `
+              <td class="grid-cell" style="background:${bg}; color:${txtColor};">
+                <span class="g-name">${cell.name_th.split(" ")[0]}</span>
+                <span class="g-pct">${cell.percentage}%</span>
+                <span class="g-wt" style="color:${alpha > 0.45 ? '#e2f5ea' : '#64748b'}">${cell.effective_weight} นน.</span>
+              </td>
+            `;
+          });
+          tr.innerHTML = html;
+          tbody.appendChild(tr);
+        });
+
+        // Render Taste Bars
+        const bars = document.getElementById("taste-bars");
+        bars.innerHTML = res.taste_breakdown
+          .filter(tb => tb.percentage > 0)
+          .map(tb => {
+            const col = tb.thermal_property === "cool" ? "#0284c7" : (tb.thermal_property === "hot" ? "#dc2626" : "#0d9488");
+            return `
+              <div class="bar-row">
+                <strong>${tb.name_th}</strong>
+                <div class="bar-track"><div class="bar-fill" style="width:${tb.percentage}%; background:${col};"></div></div>
+                <span style="text-align:right; font-weight:600;">${tb.percentage}%</span>
+              </div>
+            `;
+          }).join("");
+
+        // Alerts & Recommendations
+        const aWrap = document.getElementById("alerts-container");
+        if (res.alerts.length === 0) {
+          aWrap.innerHTML = `<div class="rec-box">ไม่พบข้อห้าม (Red Flags) หรือความขัดแย้งรุนแรงกับบริบทผู้ป่วย</div>`;
+        } else {
+          aWrap.innerHTML = res.alerts.map(a => `
+            <div class="alert-box alert-${a.severity}">
+              <strong>${a.title}</strong><br/>${a.detail}
+            </div>
+          `).join("");
+        }
+
+        const rWrap = document.getElementById("recs-container");
+        rWrap.innerHTML = res.recommendations.map(r => `<div class="rec-box">• ${r}</div>`).join("");
+      }
+
+      // Export JSON
+      document.getElementById("btn-export-json").onclick = () => {
+        if (!lastResult) return;
+        const blob = new Blob([JSON.stringify(lastResult, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = (lastResult.formula_name || "ttm_analysis") + ".json";
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      // Render Tab 2: 10-Taste Reference
+      function renderTasteRefs(filter) {
+        const wrap = document.getElementById("taste-ref-grid");
+        wrap.innerHTML = DB.tastes_10_matrix
+          .filter(t => filter === "all" || t.thermal_property === filter)
+          .map(t => {
+            const bc = t.thermal_property === "cool" ? "badge-cool" : (t.thermal_property === "hot" ? "badge-hot" : "badge-sukhuma");
+            return `
+              <div class="card" style="margin-bottom:0;">
+                <h2 style="font-size:1rem;">
+                  <span>${t.name_th}</span>
+                  <span class="badge ${bc}">${t.thermal_property_th} (${t.thermal_score > 0 ? "+" : ""}${t.thermal_score})</span>
+                </h2>
+                <div class="small-muted"><strong>จุดซึมซาบ:</strong> ${t.target_affinities.join(", ")}</div>
+                <div style="font-size:0.86rem; margin-top:6px;"><strong>สรรพคุณเด่น:</strong> ${t.indications.join(", ")}</div>
+                <div style="font-size:0.84rem; margin-top:6px; color:#991b1b;"><strong>แสลง/ข้อห้าม:</strong> ${t.contraindications_red_flags.join(", ")}</div>
+                <div class="small-muted" style="margin-top:6px;"><strong>ตัวอย่างสมุนไพร:</strong> ${t.sample_herbs.map(h => h.name).join(", ")}</div>
+              </div>
+            `;
+          }).join("");
+      }
+      document.querySelectorAll(".filter-taste").forEach(btn => {
+        btn.onclick = () => renderTasteRefs(btn.dataset.filter);
+      });
+
+      // Render Tab 3: 12-Grid Reference
+      function renderGridRefs() {
+        const wrap = document.getElementById("grid-ref-cards");
+        wrap.innerHTML = DB.somutthan_12_grid.map(g => `
+          <div class="card" style="margin-bottom:0;">
+            <h2 style="font-size:0.98rem;">
+              <span>${g.name_th}</span>
+              <span class="badge badge-gray">${g.phase_th}</span>
+            </h2>
+            <div style="font-size:0.85rem;"><strong>ที่ตั้ง:</strong> ${g.anatomical_seat}</div>
+            <div style="font-size:0.85rem; margin-top:4px;"><strong>หน้าที่:</strong> ${g.function}</div>
+            <div class="small-muted" style="margin-top:4px;"><strong>ช่วงเวลาเด่น:</strong> ${g.active_time_cycle_3}</div>
+            <div style="font-size:0.82rem; margin-top:6px; color:var(--cool);"><strong>หากกำเริบ:</strong> ${g.therapy_if_excess}</div>
+            <div style="font-size:0.82rem; margin-top:2px; color:var(--hot);"><strong>หากหย่อน:</strong> ${g.therapy_if_deficient}</div>
+          </div>
+        `).join("");
+      }
+
+      // Init
+      loadPreset(PRESETS[0]);
+      renderTasteRefs("all");
+      renderGridRefs();
+
+      // Register SW if on http/https
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
